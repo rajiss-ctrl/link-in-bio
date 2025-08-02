@@ -1,103 +1,137 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import { FaInstagram, FaTiktok, FaYoutube, FaTwitter } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'success' | 'error' | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch(
+        'https://<your-username>.usX.list-manage.com/subscribe/post-json?u=xxx&id=xxx&c=?',
+        {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ EMAIL: email }),
+        }
+      );
+      setStatus('success');
+      toast.success('Thanks for subscribing!');
+    } catch (error) {
+      console.log(error);
+      setStatus('error');
+      toast.error('Oops! Something went wrong.');
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-gradient-to-tr from-pink-100 via-white to-blue-100 text-center">
+      {/* Enhanced Hero Section */}
+      <section
+        className="relative py-32 md:py-[13rem] px-4 text-white bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/hero-matchmaker.webp')", backgroundSize:"contain" }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/50 z-0" />
+        <div className="relative z-10 max-w-2xl mx-auto text-center px-4">
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-md mb-4">
+            Hey, I&apos;m Luna 💕
+          </h1>
+         <p className="text-lg md:text-xl font-semibold text-white bg-black/40 px-4 py-2 rounded-lg drop-shadow-lg mb-6 max-w-fit">
+            Matchmaker & Love Coach helping modern women find real love 💌
+          </p>
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#book"
+            className="inline-block bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 font-semibold rounded-full shadow-lg transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            Book a Call 💬
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+
+        {/* Social Icons */}
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex gap-4">
+          {[FaInstagram, FaTiktok, FaYoutube, FaTwitter].map((Icon, idx) => (
+            <a
+              key={idx}
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/20 backdrop-blur-sm p-3 rounded-full text-white hover:bg-white/30 transition"
+            >
+              <Icon />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Animated Links */}
+      <section className="py-12 px-4 max-w-md mx-auto">
+        {[
+          'Get My Free Love Blueprint',
+          'Watch My YouTube Tips',
+          'Join My Love Circle',
+        ].map((text, i) => (
+          <motion.a
+            key={i}
+            href="#"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="block bg-white py-4 px-6 mb-4 text-lg font-medium rounded-xl shadow hover:shadow-lg transition"
+          >
+            {text}
+          </motion.a>
+        ))}
+      </section>
+
+      {/* Book Call Section */}
+      <section id="book" className="py-12 px-4 max-w-xl mx-auto">
+        <h2 className="text-2xl font-bold mb-4">Ready to Find the One?</h2>
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="https://calendly.com/your-booking-link"
+          className="inline-block bg-pink-600 text-white px-6 py-3 rounded-full font-semibold shadow hover:bg-pink-700 transition"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          Book a Free Call Now 💖
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </section>
+
+      {/* Email Opt-In with Mailchimp */}
+      <section className="py-12 px-4 max-w-xl mx-auto">
+        <h2 className="text-xl font-bold mb-2">Get My Weekly Love Notes 💌</h2>
+        <p className="mb-4 text-gray-700">No spam. Just practical dating tips that work.</p>
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col sm:flex-row items-center gap-3"
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+            className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <button
+            type="submit"
+            className="px-6 py-2 bg-pink-600 text-white font-semibold rounded-md shadow hover:bg-pink-700 transition"
+          >
+            Subscribe
+          </button>
+        </form>
+        {status === 'success' && (
+          <p className="mt-3 text-green-600">Thanks for subscribing! 🎉</p>
+        )}
+        {status === 'error' && (
+          <p className="mt-3 text-red-600">Something went wrong. Please try again.</p>
+        )}
+      </section>
+    </main>
   );
 }
